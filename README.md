@@ -1,97 +1,42 @@
-# Human-machine interraction lab1
+# sv
 
-NOTE : Project considered simulational, which means it isnt production-ready
-some functionality might be ommited or simulated.
+Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
 
-## Stack
-- Framework: SvelteKit
-- Editor: Neovim
-- Database: PostgreSQL
+## Creating a project
 
-# TODO
+If you're seeing this, you've probably already done this step. Congrats!
 
-## Server
+```sh
+# create a new project
+npx sv create my-app
+```
 
-- [ ] penalty for holding a borrowed book for too long
-- [ ] penalty for ordering/booking a book, but not actually taking them
+To recreate this project with the same configuration:
 
-### owner role
-- [ ] dashboard (full access)
-- [ ] add/remove users (and librarians)
-- [ ] add/remove books
-- [ ] view orders
+```sh
+# recreate this project
+deno run npm:sv@0.12.8 create --template minimal --types ts --add prettier tailwindcss="plugins:none" eslint --install deno .
+```
 
-### librarian role
-- [ ] dashboard (limited access)
-- [ ] add/remove users
-- [ ] add/remove books
-- [ ] view orders
+## Developing
 
-### user role (registered)
-- [ ] view books (main page)
-- [ ] (pre)order books
-- [ ] talk to librarians (support)
-- [ ] buy books
-- [ ] search/filter books online
+Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
 
-### premium user role
-- [ ] lower cost books
-- [ ] borrow books offline
-- [ ] less penalty time
-- [ ] longer booking term
+```sh
+npm run dev
 
-### unregistered user (visitor)
-- [ ] register/login
-- [ ] view books page
+# or start the server and open the app in a new browser tab
+npm run dev -- --open
+```
 
-## Pages
+## Building
 
-### main page
-- [ ] header
-- [ ] search bar
-- [ ] theme switch
-- [ ] bar with a new books in stock
-- [ ] bar with an upcoming releases (pre-order)
-- [ ] footer
-- [ ] side-bar with navigation
-- [ ] logo in the header (title)
+To create a production version of your app:
 
-### dashboard
-- [ ] sidebar with different navigation
-- [ ] available contacts page (for modification)
-- [ ] users view page
-- [ ] books view page
-- [ ] orders view page
+```sh
+npm run build
+```
 
-### forms
-NOTE : forms are mostly popups
-- [ ] login form
-- [ ] register form
-- [ ] buy book form
-- [ ] change user account credentials form
+You can preview the production build with `npm run preview`.
 
-- dashboard forms
-- [ ] add/modify/remove user
-- [ ] add/modify/remove book
-- [ ] add/modify/remove/close order
-
-NOTE : closing order means completing it and not removing from database
-
-### book view (read) page
-- [ ] simple (pdf-style) file with pages that is being stored in db as plain text
-- [ ] small interraction buttons:
-    - [ ] next page
-    - [ ] previous page
-    - [ ] progress bar next to the page
-  
-NOTE: should remember the position where user left off
-
-### colors
-- background #F4F1E1
-- foreground (sidebar, header etc) #2C353F
-- text on dark #E2E8F0
-- text on light #1E293B
-  
-- error/action alert button #D97777
-- button background #E2DCC8
-- button border #A39B82
+> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.

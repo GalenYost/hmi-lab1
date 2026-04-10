@@ -1,0 +1,122 @@
+generator client {
+    provider = "prisma-client"
+    output   = "../generated/prisma"
+    runtime = "deno"
+}
+
+datasource db {
+    provider = "postgresql"
+}
+
+enum UserRole {
+    ADMIN
+    LIBRARIAN
+    USER
+}
+
+enum BookCategory {
+    FICTION
+    NON_FICTION
+    SCI_FI
+    FANTASY
+    MYSTERY
+    ROMANCE
+    BIOGRAPHY
+    HISTORY
+}
+
+model User {
+    id                      Int              @id @default(autoincrement())
+    username                String           @unique
+    password                String
+    email                   String?
+    role                    UserRole         @default(USER)
+    tier                    Int              @db.SmallInt @default(1)
+    experience              Int              @default(0)
+    subscription_expires_at DateTime?
+    created_at              DateTime         @default(now())
+
+    sessions                UserSession[]
+    orders                  Order[]
+    borrows                 BorrowRecord[]
+    reading_sessions        ReadingSession[]
+    reviews                 Review[]
+}
+
+model Book {
+    id                      Int              @id @default(autoincrement())
+    name                    String
+    description             String?
+    author                  String
+    category                BookCategory
+    amount_available        Int              @default(0)
+    cost                    Int
+    preorder_available_since DateTime?
+    release_date            DateTime?
+    publish_date            DateTime?
+    file_path               String?
+    preview_link            String?
+
+    orders                  Order[]
+    borrows                 BorrowRecord[]
+    sessions                ReadingSession[]
+    reviews                 Review[]
+}
+
+model UserSession {
+    id          Int       @id @default(autoincrement())
+    user_id     Int
+    token       String    @unique @default(uuid())
+    user_agent  String
+    created_at  DateTime  @default(now())
+    expires_at  DateTime
+    revoked_at  DateTime?
+
+    user        User      @relation(fields: [user_id], references: [id], onDelete: Cascade)
+}
+
+model Order {
+    id          Int       @id @default(autoincrement())
+    user_id     Int?
+    book_id     Int?
+    created_at  DateTime  @default(now())
+
+    user        User?     @relation(fields: [user_id], references: [id], onDelete: SetNull)
+    book        Book?     @relation(fields: [book_id], references: [id], onDelete: SetNull)
+}
+
+model BorrowRecord {
+    id          Int       @id @default(autoincrement())
+    user_id     Int?
+    book_id     Int?
+    borrowed_at DateTime  @default(now())
+    returned_at DateTime?
+
+    user        User?     @relation(fields: [user_id], references: [id], onDelete: SetNull)
+    book        Book?     @relation(fields: [book_id], references: [id], onDelete: SetNull)
+}
+
+model ReadingSession {
+    id          Int       @id @default(autoincrement())
+    user_id     Int
+    book_id     Int
+    page        Int       @default(1)
+    pages_read  Int       @default(0)
+    started_at  DateTime  @default(now())
+    ended_at    DateTime?
+
+    user        User      @relation(fields: [user_id], references: [id], onDelete: Cascade)
+    book        Book      @relation(fields: [book_id], references: [id], onDelete: Cascade)
+}
+
+model Review {
+    id          Int       @id @default(autoincrement())
+    user_id     Int?
+    book_id     Int
+    rate        Int       @db.SmallInt @default(1)
+    posted_at   DateTime  @default(now())
+    deleted_at  DateTime?
+
+    user        User?     @relation(fields: [user_id], references: [id], onDelete: SetNull)
+    book        Book      @relation(fields: [book_id], references: [id], onDelete: Cascade)
+}

@@ -1,0 +1,90 @@
+@import 'tailwindcss';
+
+@theme {
+    --color-bg-base: #F4F1E1;
+    --color-bg-panel: #39434E;
+    --color-bg-panel-dark: #2C353F;
+    --color-bg-fallback: #D9D9D9;
+
+    --color-text-primary: #1E293B;
+    --color-text-inverse: #E2E8F0;
+    --color-text-dark-secondary: #999999;
+
+    --color-accent-base: #C2A878;
+    --color-accent-light: #E6D3A6;
+    --color-accent-muted: #4A4238;
+
+    --color-action-bg: #E2DCC8;
+    --color-action-border: #A39B82;
+    --color-status-danger: #D97777;
+
+    --color-select-dark: #13171B;
+    --color-separator-inverse: #FFFFFF;
+
+    --header-height: 24px;
+    --header-height-sm: 16px;
+}
+
+@utility input-field {
+    @apply w-full rounded-md border border-[var(--color-action-border)];
+    @apply bg-[var(--color-bg-base)] px-3 py-2 text-[var(--color-text-primary)];
+    @apply transition-all duration-200 outline-none;
+    @apply focus:border-[var(--color-accent-base)] focus:ring-2 focus:ring-[var(--color-accent-light)]/60;
+    @apply disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+@utility separator {
+    @apply w-full h-[5px] rounded-sm;
+    @apply opacity-30;
+}
+
+@utility dialog {
+    @apply relative w-[335px] lg:w-[400px] max-w-sm rounded-lg;
+    @apply border border-none bg-[var(--color-bg-panel-dark)];
+    @apply p-6 text-[var(--color-text-inverse)] shadow-2xl;
+}
+
+@utility sidebar {
+    @apply bg-[var(--color-bg-panel-dark)];
+    @apply w-full sm:w-72 h-screen;
+    @apply flex flex-col;
+    @apply absolute left-0 top-0;
+}
+
+@utility link-with-icon {
+    @apply w-full;
+    @apply hover:bg-[var(--color-select-dark)];
+    @apply duration-80;
+    @apply text-[var(--color-text-inverse)];
+}
+
+@utility link {
+    @apply py-2 px-4 w-full grid grid-cols-3;
+}
+
+@utility sidebar-item-selected {
+    @apply bg-[var(--color-select-dark)];
+    @apply shadow-[inset_4px_0_0_0_var(--color-accent-base)];
+}
+
+@utility triangle {
+    @apply absolute -top-3 left-1/2 -translate-x-1/2 rotate-45;
+    @apply w-6 h-6 rounded-tl-sm;
+    @apply bg-[var(--color-bg-panel-dark)];
+    @apply border-t border-l border-gray-700;
+    @apply [clip-path:polygon(0_0,100%_0,0_100%)];
+}
+
+@utility account_btn {
+    @apply w-fit h-fit cursor-pointer relative z-10;
+    @apply flex items-center justify-center;
+    @apply bg-[var(--color-bg-base)];
+    @apply rounded-full;
+}
+
+@utility account-dropdown {
+    @apply absolute w-52 min-h-20 h-fit max-w-[calc(100vw-2rem)];
+    @apply -translate-x-40 mt-6;
+    @apply bg-[var(--color-bg-panel-dark)] rounded-lg shadow-xl;
+    @apply flex flex-col items-center gap-2;
+}
