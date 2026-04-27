@@ -61,7 +61,7 @@
             ignoreItemsClick={[]}
         >
             <div class="header">
-                <h2 class="title">Login Form</h2>
+                <h2 class="title">Форма входу</h2>
             </div>
 
             <div class="separator bg-[var(--color-action-border)]"></div>
@@ -73,11 +73,11 @@
                 class="form-container"
             >
                 <div class="input-group">
-                    <label for="login-username-input">Username</label>
+                    <label for="register-username-input">Користувач</label>
                     <input
                         type="text"
                         name="username"
-                        id="login-username-input"
+                        id="register-username-input"
                         bind:value={username}
                         class="input-field"
                         required
@@ -85,11 +85,11 @@
                     />
                 </div>
                 <div class="input-group">
-                    <label for="login-password-input">Password</label>
+                    <label for="register-password-input">Пароль</label>
                     <input
                         type="password"
                         name="password"
-                        id="login-password-input"
+                        id="register-password-input"
                         bind:value={password}
                         class="input-field"
                         required
@@ -97,13 +97,13 @@
                     />
                 </div>
                 <button type="submit" class="submit-btn" disabled={isSubmitting}>
-                    {isSubmitting ? ((isSuccess ? "Success!" : (message ? message : "Verifying..."))) : "Login"}
+                    {isSubmitting ? ((isSuccess ? "Успіх!" : (message ? message : "Перевірка..."))) : "Логін"}
                 </button>
                 <button
                     type="button"
                     class="hover:underline"
                     onclick={openRegisterForm}
-                >No account? Sign up</button>
+                >Немає акаунту? Зареєструватись</button>
             </form>
         </Popup>
     </Backdrop>

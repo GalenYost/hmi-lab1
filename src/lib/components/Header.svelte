@@ -48,21 +48,21 @@
         <div role="main" class="flex flex-col justify-self-center w-full h-24 mt-28">
             <LinkWithIcon
                 link="/"
-                text="Catalog"
+                text="Каталог"
                 icon={CatalogIcon}
                 componentClass="link link-with-icon text-2xl gap-8 {matchUrl("/") ? "sidebar-item-selected" : ""}"
             />
             <LinkWithIcon
-                link="/about"
-                text="About"
+                link="/glossary"
+                text="Глосарій"
                 icon={AboutIcon}
-                componentClass="link link-with-icon text-2xl gap-8 {matchUrl("/about") ? "sidebar-item-selected" : ""}"
+                componentClass="link link-with-icon text-2xl gap-8 {matchUrl("/glossary") ? "sidebar-item-selected" : ""}"
             />
             <LinkWithIcon
-                link="/contacts"
-                text="Contacts"
+                link="/docs/index.html"
+                text="Довідка"
                 icon={ContactsIcon}
-                componentClass="link link-with-icon text-2xl gap-8 {matchUrl("/contacts") ? "sidebar-item-selected" : ""}"
+                componentClass="link link-with-icon text-2xl gap-8 {matchUrl("/docs") ? "sidebar-item-selected" : ""}"
             />
         </div>
     </Sidebar>
@@ -84,8 +84,8 @@
                 />
             {:else}
                 <div class="relative flex gap-2 sm:block">
-                    <button onclick={openLoginForm} class="action-button bg-blue-500 hover:bg-blue-700 mr-1 w-20 sm:w-22">Login</button>
-                    <button onclick={openRegisterForm} class="action-button w-22 sm:w-26 text-[var(--color-text-inverse)] hover:bg-gray-600">Register</button>
+                    <button onclick={openLoginForm} class="action-button bg-blue-500 hover:bg-blue-700 mr-1 w-20 sm:w-22">Вхід</button>
+                    <button onclick={openRegisterForm} class="action-button w-22 sm:w-26 text-[var(--color-text-inverse)] hover:bg-gray-600">Реєстрація</button>
                 </div>
             {/if}
         </div>

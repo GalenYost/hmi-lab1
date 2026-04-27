@@ -39,7 +39,7 @@
         <div class="flex flex-col w-full h-fit text-2xl pb-2">
             <LinkWithIcon
                 link="/account"
-                text="Account"
+                text="Акаунт"
                 icon={SettingsIcon}
                 componentClass="link-with-icon link gap-6 h-fit"
                 onclick={() => show = false}
@@ -52,7 +52,7 @@
                 <LinkWithIcon
                     componentClass="link-with-icon link gap-6 h-fit text-[var(--color-status-danger)]"
                     icon={LogoutIcon}
-                    text="Logout"
+                    text="Вихід"
                 />
             </form>
         </div>

@@ -17,25 +17,25 @@
     {#if filteredReleases.length > 0}
         <BookContainer
             content={filteredReleases}
-            label="New Releases"
+            label="Новинки"
             labelLink="/releases"
-            specialMark="New"
+            specialMark="Новий"
             isCarousel={true}
         />
     {/if}
     {#if filteredPreOrders.length > 0}
         <BookContainer
             content={filteredPreOrders}
-            label="Pre-order Now"
+            label="Предзамовлення"
             labelLink="/preorder"
-            specialMark="Pre-Order"
+            specialMark="Предзамовлення"
             isCarousel={true}
         />
     {/if}
     {#if filteredNormal.length > 0}
         <BookContainer
             content={filteredNormal}
-            label="Explore Catalog"
+            label="Каталог"
         />
     {/if}
 </div>

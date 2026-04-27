@@ -62,7 +62,7 @@
             ignoreItemsClick={[]}
         >
             <div class="header">
-                <h2 class="title">Register Form</h2>
+                <h2 class="title">Форма реєстрації</h2>
             </div>
 
             <div class="separator bg-[var(--color-action-border)]"></div>
@@ -74,7 +74,7 @@
                 use:enhance={submitAction}
             >
                 <div class="input-group">
-                    <label for="register-username-input">Username</label>
+                    <label for="register-username-input">Користувач</label>
                     <input
                         type="text"
                         name="username"
@@ -86,7 +86,7 @@
                     />
                 </div>
                 <div class="input-group">
-                    <label for="register-password-input">Password</label>
+                    <label for="register-password-input">Пароль</label>
                     <input
                         type="password"
                         name="password"
@@ -98,13 +98,13 @@
                     />
                 </div>
                 <button type="submit" class="submit-btn" disabled={isSubmitting}>
-                    {isSubmitting ? (isSuccess ? "Success!" : (message ? message : "Verifying...")) : "Register"}
+                    {isSubmitting ? (isSuccess ? "Успіх!" : (message ? message : "Перевірка...")) : "Реєстрація"}
                 </button>
                 <button
                     type="button"
                     class="hover:underline"
                     onclick={openLoginForm}
-                >Got an account? Sign in</button>
+                >Уже є аккаунт? Увійти</button>
             </form>
         </Popup>
     </Backdrop>
